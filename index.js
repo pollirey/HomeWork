@@ -1,16 +1,22 @@
-// Задача 2. Смена класса
-// Цель: Добавить и удалить класс у элемента.
+// Задача 3. Создание элементов
+// Цель: Создать новые элементы и добавить их в DOM.
 
-// В HTML есть <p class="text">Какой-то текст</p>.
+// В HTML есть пустой <div id="container"></div>.
 
-// Найдите этот параграф.
+// Создайте три новых параграфа (<p>).
 
-// Добавьте ему класс "highlight".
+// Каждому параграфу задайте текст: "Параграф 1", "Параграф 2", "Параграф 3".
 
-// Удалите у него класс "text".
-
-const newClass = document.querySelector(".text");
-newClass.classList.add('highlight');
-newClass.classList.remove('text');
+// Добавьте все созданные параграфы внутрь container.
 
 
+const container = document.getElementById('container');
+
+const newParagraph = document.createElement('newParagraph');
+
+newParagraph.innerHTML = 
+`<p>Параграф 1</p> 
+ <p>Параграф 2</p> 
+ <p>Параграф 3</p>`;
+
+ container.appendChild(newParagraph);
