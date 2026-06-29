@@ -1,22 +1,16 @@
-// Задача 3. Создание элементов
-// Цель: Создать новые элементы и добавить их в DOM.
+// Задача 4. Удаление элементов
+// Цель: Найти и удалить элемент.
 
-// В HTML есть пустой <div id="container"></div>.
+// В HTML есть:
 
-// Создайте три новых параграфа (<p>).
+// html
+// <div id="wrapper">
+//     <p>Оставить</p>
+//     <p id="removeMe">Удалить меня</p>
+//     <p>Оставить</p>
+// </div>
+// Найдите элемент с id="removeMe" и удалите его из DOM.
 
-// Каждому параграфу задайте текст: "Параграф 1", "Параграф 2", "Параграф 3".
+const removeMe = document.getElementById('removeMe');
 
-// Добавьте все созданные параграфы внутрь container.
-
-
-const container = document.getElementById('container');
-
-const newParagraph = document.createElement('newParagraph');
-
-newParagraph.innerHTML = 
-`<p>Параграф 1</p> 
- <p>Параграф 2</p> 
- <p>Параграф 3</p>`;
-
- container.appendChild(newParagraph);
+removeMe.remove('removeMe');
