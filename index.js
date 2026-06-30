@@ -1,16 +1,19 @@
-// Задача 4. Удаление элементов
-// Цель: Найти и удалить элемент.
+// Задача 1. Счётчик лайков
+// В HTML есть кнопка-сердечко и счётчик:
 
-// В HTML есть:
+// <button id="likeBtn">❤️</button>
+// <span id="likeCount">0</span>
+// Задание:
+// При каждом клике на кнопку число внутри <span> должно увеличиваться на 1.
+// Что использовать: addEventListener, переменная-счётчик, textContent.
 
-// html
-// <div id="wrapper">
-//     <p>Оставить</p>
-//     <p id="removeMe">Удалить меня</p>
-//     <p>Оставить</p>
-// </div>
-// Найдите элемент с id="removeMe" и удалите его из DOM.
+const button = document.getElementById('likeBtn');
+const like = document.getElementById('likeCount');
+let textContent = 0;
 
-const removeMe = document.getElementById('removeMe');
+button.addEventListener('click', function() {
+ textContent++;
+ like.textContent = textContent;
+})
 
-removeMe.remove('removeMe');
+ 
