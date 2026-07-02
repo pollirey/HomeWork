@@ -1,19 +1,23 @@
-// Задача 1. Счётчик лайков
-// В HTML есть кнопка-сердечко и счётчик:
+// Задача 2. Подсветка параграфа
+// В HTML есть параграф и кнопка:
 
-// <button id="likeBtn">❤️</button>
-// <span id="likeCount">0</span>
+// <p id="text">Я важный текст</p>
+// <button id="highlightBtn">Подсветить</button>
+// 
 // Задание:
-// При каждом клике на кнопку число внутри <span> должно увеличиваться на 1.
-// Что использовать: addEventListener, переменная-счётчик, textContent.
+// При клике на кнопку параграф должен получать класс highlight (фон становится жёлтым).
+// При повторном клике класс должен убираться.
+// Кнопка туда-сюда переключает подсветку.
 
-const button = document.getElementById('likeBtn');
-const like = document.getElementById('likeCount');
-let textContent = 0;
+const textEl = document.getElementById("text");
+const btnEl = document.getElementById("highlightBtn");
 
-button.addEventListener('click', function() {
- textContent++;
- like.textContent = textContent;
-})
+btnEl.addEventListener('click', function(){
+    if (textEl.classList.contains("highlight")){
+        textEl.classList.remove("highlight");
+      
+    } else {
+         textEl.classList.add("highlight");
+    } 
+});
 
- 
