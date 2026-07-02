@@ -1,23 +1,26 @@
-// Задача 2. Подсветка параграфа
-// В HTML есть параграф и кнопка:
+// Задача 3. Кнопка меняет сама себя
+// В HTML есть кнопка:
 
-// <p id="text">Я важный текст</p>
-// <button id="highlightBtn">Подсветить</button>
-// 
+// <button id="magicBtn">Не нажата</button>
 // Задание:
-// При клике на кнопку параграф должен получать класс highlight (фон становится жёлтым).
-// При повторном клике класс должен убираться.
-// Кнопка туда-сюда переключает подсветку.
+// При клике на кнопку её текст меняется на «Нажата», а цвет фона становится зелёным.
+// При повторном клике всё возвращается обратно: текст «Не нажата», цвет как был (серый по умолчанию).
 
-const textEl = document.getElementById("text");
-const btnEl = document.getElementById("highlightBtn");
+// Что использовать: addEventListener, if/else, textContent, style.backgroundColor.
 
-btnEl.addEventListener('click', function(){
-    if (textEl.classList.contains("highlight")){
-        textEl.classList.remove("highlight");
+const button = document.getElementById('magicBtn');
+button.classList.add('.color');
+let textContent = "Не нажата";
+
+button.addEventListener("click" , function() {
+    if (button.classList.contains("color")){
+        button.classList.remove("color");
+        textContent = "Не нажата";
+        button.textContent = textContent;
       
     } else {
-         textEl.classList.add("highlight");
+         button.classList.add('color')
+         textContent = "Нажата";
+         button.textContent = textContent;
     } 
 });
-
