@@ -1,26 +1,48 @@
-// Задача 3. Кнопка меняет сама себя
-// В HTML есть кнопка:
+const products = [
+    {
+        name: "iPhone 15 Pro",
+        price: 999,
+        color: "Титан"
+    },
+    {
+        name: "Samsung Galaxy S24",
+        price: 899,
+        color: "Фиолетовый"
+    },
+    {
+        name: "Google Pixel 8",
+        price: 699,
+        color: "Черный"
+    },
+    {
+        name: "Xiaomi 14",
+        price: 599,
+        color: "Белый"
+    },
+    {
+        name: "OnePlus 12",
+        price: 799,
+        color: "Зеленый"
+    }
+];
 
-// <button id="magicBtn">Не нажата</button>
-// Задание:
-// При клике на кнопку её текст меняется на «Нажата», а цвет фона становится зелёным.
-// При повторном клике всё возвращается обратно: текст «Не нажата», цвет как был (серый по умолчанию).
+const container = document.getElementById('products-container');
 
-// Что использовать: addEventListener, if/else, textContent, style.backgroundColor.
+function renderProducts(products) {
+    container.innerHTML = '';
+    let productsHTML = '';
+    
+    products.forEach(product => {
+        productsHTML += `
+        <div class="product-card">
+            <h3>${product.name}</h3>
+            <p>Цена: ${product.price} $</p>
+            <p>Цвет: ${product.color}</p>
+        </div>
+        `;
+    });
+    
+    container.innerHTML = productsHTML;
+}
 
-const button = document.getElementById('magicBtn');
-button.classList.add('.color');
-let textContent = "Не нажата";
-
-button.addEventListener("click" , function() {
-    if (button.classList.contains("color")){
-        button.classList.remove("color");
-        textContent = "Не нажата";
-        button.textContent = textContent;
-      
-    } else {
-         button.classList.add('color')
-         textContent = "Нажата";
-         button.textContent = textContent;
-    } 
-});
+renderProducts(products);

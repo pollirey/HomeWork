@@ -2,6 +2,16 @@ h1 {
     color: brown;
 }
 
-.color {
-    background-color: green;
+#products-container {
+display: flex;
+gap: 30px;
+}
+
+.product-card {
+  background-color: #f5f5f5;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #cb66a8;
+  min-width: 200px;
+  min-height: 150px;
 }
