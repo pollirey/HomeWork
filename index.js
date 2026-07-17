@@ -1,48 +1,58 @@
-const products = [
+const images = [
     {
-        name: "iPhone 15 Pro",
-        price: 999,
-        color: "Титан"
+        id: 1,
+        title: 'Горы',
+        big: 'images/photo1.jpg',
+        small: 'images/thumb1.jpg'
     },
     {
-        name: "Samsung Galaxy S24",
-        price: 899,
-        color: "Фиолетовый"
+        id: 2,
+        title: 'Море',
+        big: 'images/photo2.jpg',
+        small: 'images/thumb2.jpg'
     },
     {
-        name: "Google Pixel 8",
-        price: 699,
-        color: "Черный"
+        id: 3,
+        title: 'Город',
+        big: 'images/photo3.jpg',
+        small: 'images/thumb3.jpg'
     },
     {
-        name: "Xiaomi 14",
-        price: 599,
-        color: "Белый"
-    },
-    {
-        name: "OnePlus 12",
-        price: 799,
-        color: "Зеленый"
+        id: 4,
+        title: 'Лес',
+        big: 'images/photo4.jpg',
+        small: 'images/thumb4.jpg'
     }
 ];
 
-const container = document.getElementById('products-container');
 
-function renderProducts(products) {
+const container = document.getElementById('thumbnails');
+const mainImage = document.getElementById('mainImage');
+
+function renderThumbnails(images) {
     container.innerHTML = '';
-    let productsHTML = '';
     
-    products.forEach(product => {
-        productsHTML += `
-        <div class="product-card">
-            <h3>${product.name}</h3>
-            <p>Цена: ${product.price} $</p>
-            <p>Цвет: ${product.color}</p>
-        </div>
-        `;
-    });
-    
-    container.innerHTML = productsHTML;
-}
+    images.forEach((image, index) => {
+        const img = document.createElement('img');
+        img.src = image.small;
+        img.alt = `Фото ${image.id}: ${image.title}`;
+        img.dataset.big = image.big;
+        
+        img.addEventListener('click', function() {
+            const allImages = container.querySelectorAll('img');
+        allImages.forEach(img => img.classList.remove('active'));
 
-renderProducts(products);
+        this.classList.add('active');
+          mainImage.src = image.big;
+        });
+        
+        container.appendChild(img);
+        
+        if (index === 0) {
+            img.classList.add('active');
+            mainImage.src = image.big; 
+        }
+    });
+};
+
+renderThumbnails(images);
